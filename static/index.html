@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaGen Survey Hub — Population Health &amp; Clinical Research</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            novagen: {
+              primary: '#005A7A',
+              primaryHover: '#004761',
+              deep: '#0B4F6C',
+              navy: '#072A38',
+              ice: '#F2F8FB',
+              mint: '#E6F4F1',
+              teal: '#0D9488',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-[#0F2937] font-sans antialiased">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 text-lg font-display font-bold tracking-tight text-[#072A38]">
+        <span class="w-8 h-8 rounded-lg bg-[#005A7A] text-white flex items-center justify-center text-sm font-bold">N</span>
+        <span>NovaGen Survey Hub</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="/" class="px-3.5 py-2 rounded-lg bg-[#EBF5F9] text-[#005A7A] font-semibold">Home</a>
+        <a href="#how-it-works" class="hover:text-[#005A7A] transition-colors">How It Works</a>
+        <a href="#about" class="hover:text-[#005A7A] transition-colors">About</a>
+        <a href="/dashboard" class="hover:text-[#005A7A] transition-colors">Research Dashboard</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="/dashboard" class="md:hidden text-sm font-medium text-[#005A7A] hover:underline">Dashboard</a>
+        <a href="/survey" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold shadow-sm transition-colors">
+          Explore Surveys
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-white via-[#F7FBFC] to-[#EBF5F9]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6 z-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F4F1] text-[#0F766E] text-xs font-semibold tracking-wide uppercase">
+          Population Health Research · ML Screening
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#072A38]">
+          Your Voice Matters in Advancing Healthcare.
+        </h1>
+        <p class="text-lg text-slate-600 leading-relaxed max-w-xl">
+          Participate in meaningful healthcare surveys, share your experiences, and receive an instant predictive health risk stratification powered by NovaGen's clinical ML model.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="/survey" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold shadow-sm transition-colors">
+            Explore Surveys
+          </a>
+          <a href="#how-it-works" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-[#072A38] border border-slate-300 text-sm font-semibold transition-colors">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <!-- Healthcare Survey Illustration -->
+      <div class="lg:col-span-6 flex justify-center lg:justify-end">
+        <div class="w-full max-w-xl">
+          <svg viewBox="0 0 600 440" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-sm">
+            <rect x="40" y="30" width="520" height="380" rx="28" fill="#EBF5F9" opacity="0.55"/>
+            <!-- Floating chart card top-left -->
+            <rect x="65" y="55" width="120" height="84" rx="12" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+            <path d="M85 118V98M105 118V86M125 118V92M145 118V76" stroke="#005A7A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M84 92L108 78L128 84L152 68" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Central Tablet -->
+            <rect x="195" y="65" width="210" height="295" rx="18" fill="#072A38"/>
+            <rect x="205" y="82" width="190" height="260" rx="10" fill="white"/>
+            <rect x="223" y="102" width="154" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <rect x="223" y="148" width="18" height="18" rx="4" fill="#E6F4F1" stroke="#0D9488" stroke-width="1.5"/>
+            <path d="M227 157L230 160L236 153" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="250" y="152" width="55" height="8" rx="4" fill="#94A3B8"/>
+            <rect x="223" y="178" width="18" height="18" rx="4" fill="#E6F4F1" stroke="#0D9488" stroke-width="1.5"/>
+            <path d="M227 187L230 190L236 183" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="250" y="182" width="44" height="8" rx="4" fill="#CBD5E1"/>
+            <circle cx="326" cy="157" r="7" stroke="#005A7A" stroke-width="2"/>
+            <circle cx="326" cy="157" r="3" fill="#005A7A"/>
+            <rect x="341" y="153" width="34" height="8" rx="4" fill="#94A3B8"/>
+            <line x1="223" y1="228" x2="377" y2="228" stroke="#005A7A" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="298" cy="228" r="6" fill="white" stroke="#005A7A" stroke-width="3"/>
+            <rect x="223" y="256" width="110" height="10" rx="5" fill="#005A7A"/>
+            <rect x="223" y="276" width="82" height="10" rx="5" fill="#0D9488"/>
+            <rect x="223" y="296" width="128" height="10" rx="5" fill="#CBD5E1"/>
+            <!-- Floating Donut Card top-right -->
+            <rect x="425" y="50" width="128" height="84" rx="12" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+            <circle cx="465" cy="92" r="22" stroke="#E2E8F0" stroke-width="9"/>
+            <path d="M465 70A22 22 0 0 1 487 92" stroke="#005A7A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M487 92A22 22 0 0 1 465 114" stroke="#0D9488" stroke-width="9" stroke-linecap="round"/>
+            <rect x="500" y="80" width="36" height="6" rx="3" fill="#64748B"/>
+            <rect x="500" y="96" width="28" height="6" rx="3" fill="#94A3B8"/>
+            <!-- Clinician Left -->
+            <circle cx="145" cy="185" r="20" fill="#8D5524"/>
+            <path d="M120 220C120 208 170 208 170 220L178 295H112L120 220Z" fill="white" stroke="#072A38" stroke-width="2"/>
+            <rect x="128" y="295" width="14" height="75" rx="6" fill="#0D9488"/>
+            <rect x="148" y="295" width="14" height="75" rx="6" fill="#0D9488"/>
+            <!-- Nurse / Researcher Right -->
+            <circle cx="452" cy="185" r="20" fill="#E0AC69"/>
+            <path d="M427 220C427 208 477 208 477 220L482 295H422L427 220Z" fill="#7DD3FC" stroke="#072A38" stroke-width="2"/>
+            <rect x="434" y="295" width="14" height="75" rx="6" fill="#0284C7"/>
+            <rect x="456" y="295" width="14" height="75" rx="6" fill="#0284C7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="bg-[#F2F8FB] py-20 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center max-w-2xl mx-auto mb-14 relative">
+        <p class="text-xs font-bold tracking-[0.18em] text-[#005A7A] uppercase mb-2">Participation</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#072A38] mb-3">How it works</h2>
+        <p class="text-slate-600 text-base">From sharing your experience to informing research.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+          <span class="inline-flex items-center justify-center w-10 h-8 rounded-lg bg-[#EBF5F9] text-[#005A7A] text-xs font-bold mb-5">01</span>
+          <h3 class="font-display text-xl font-bold text-[#072A38] mb-3">Take a survey</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Participate in structured surveys covering 22 physiological, lifestyle, and clinical indicators.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+          <span class="inline-flex items-center justify-center w-10 h-8 rounded-lg bg-[#EBF5F9] text-[#005A7A] text-xs font-bold mb-5">02</span>
+          <h3 class="font-display text-xl font-bold text-[#072A38] mb-3">Inform research</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Help researchers understand community health patterns, risk tiers, and clinical trial eligibility.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+          <span class="inline-flex items-center justify-center w-10 h-8 rounded-lg bg-[#EBF5F9] text-[#005A7A] text-xs font-bold mb-5">03</span>
+          <h3 class="font-display text-xl font-bold text-[#072A38] mb-3">Encourage participation</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Encourage people to contribute their experiences to meaningful population health research.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About the Research -->
+  <section id="about" class="bg-[#0B4F6C] text-white py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 flex justify-center">
+        <svg viewBox="0 0 540 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-lg h-auto">
+          <path d="M50 265C50 155 145 75 270 75C395 75 490 155 490 265H50Z" fill="#E6F4F1" opacity="0.92"/>
+          <rect x="135" y="185" width="270" height="14" rx="4" fill="#CBD5E1"/>
+          <rect x="255" y="125" width="90" height="58" rx="6" fill="white" stroke="#072A38" stroke-width="2"/>
+          <path d="M270 168V150M286 168V140M302 168V146M318 168V134" stroke="#005A7A" stroke-width="6" stroke-linecap="round"/>
+          <!-- Team silhouettes -->
+          <circle cx="130" cy="130" r="16" fill="#6D4C41"/>
+          <rect x="108" y="150" width="44" height="80" rx="10" fill="white" stroke="#072A38" stroke-width="2"/>
+          <circle cx="215" cy="126" r="16" fill="#F1C27D"/>
+          <rect x="193" y="146" width="44" height="84" rx="10" fill="white" stroke="#072A38" stroke-width="2"/>
+          <circle cx="385" cy="135" r="16" fill="#8D5524"/>
+          <rect x="363" y="155" width="44" height="75" rx="10" fill="white" stroke="#072A38" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="lg:col-span-6 space-y-5">
+        <p class="text-xs font-bold tracking-[0.18em] text-[#7DD3FC] uppercase">Our Purpose</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+          Connecting People with Healthcare Research.
+        </h2>
+        <p class="text-slate-200 text-base leading-relaxed">
+          We believe that meaningful healthcare improvements begin with understanding people's experiences. Our platform bridges the gap between healthcare research and community participation by providing an accessible space where individuals can participate in surveys and contribute valuable insights.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a href="/survey" class="inline-flex items-center px-5 py-3 rounded-lg bg-white text-[#072A38] font-semibold text-sm hover:bg-slate-100 transition-colors">
+            Start Health Assessment
+          </a>
+          <a href="/dashboard" class="inline-flex items-center px-5 py-3 rounded-lg border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors">
+            View Research Analytics
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#072A38] text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2 text-white font-display font-bold text-lg">
+            <span class="w-7 h-7 rounded-md bg-[#005A7A] flex items-center justify-center text-xs">N</span>
+            NovaGen Survey Hub
+          </div>
+          <p class="text-sm text-slate-400 max-w-xs leading-relaxed">
+            Share your experiences. Help inform healthcare research.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <p class="font-semibold text-white mb-3">On this page</p>
+          <a href="/" class="block hover:text-white transition-colors">Home</a>
+          <a href="#how-it-works" class="block hover:text-white transition-colors">How It Works</a>
+          <a href="#about" class="block hover:text-white transition-colors">About</a>
+          <a href="/dashboard" class="block hover:text-white transition-colors">Research Dashboard</a>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-sm">
+          <p class="font-semibold text-white">Get involved</p>
+          <p class="text-slate-400">Take a healthcare survey and share your perspective.</p>
+          <a href="/survey" class="inline-flex items-center px-4 py-2.5 rounded-lg bg-[#EBF5F9] text-[#072A38] font-semibold hover:bg-white transition-colors">
+            Explore Surveys
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <span>Healthcare surveys &amp; community research · NovaGen Research Labs</span>
+        <a href="#" class="hover:text-white transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

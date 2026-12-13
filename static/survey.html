@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health &amp; Lifestyle Assessment — NovaGen Survey Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F6FAFC] text-[#0F2937] font-sans antialiased">
+
+  <!-- Platform Header -->
+  <header class="bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 text-lg font-display font-bold text-[#072A38]">
+        <span class="w-7 h-7 rounded-md bg-[#005A7A] text-white flex items-center justify-center text-xs font-bold">N</span>
+        <span>NovaGen Survey Hub</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="/dashboard" class="text-sm font-medium text-[#005A7A] hover:underline">Research Dashboard</a>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#0F766E] text-xs font-medium">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Confidential Screening
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Assessment Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-9">
+    <!-- Title Block -->
+    <div class="mb-7">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold tracking-wider text-[#0F766E] uppercase mb-2">
+        <span>Voluntary Research Survey</span>
+        <span class="text-slate-300">•</span>
+        <span class="inline-flex items-center gap-1 text-slate-500 font-medium normal-case tracking-normal">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          About 5 minutes
+        </span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#072A38] tracking-tight">
+        Health &amp; Lifestyle Assessment
+      </h1>
+      <p class="text-slate-600 mt-1.5 text-base">
+        Help researchers understand how daily habits and health are related.
+      </p>
+    </div>
+
+    <!-- Survey Body -->
+    <div class="grid lg:grid-cols-12 gap-7 items-start">
+      <!-- Left Sidebar: Assessment Progress -->
+      <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+        <p class="text-[11px] font-bold tracking-[0.15em] text-[#005A7A] uppercase mb-3">Your Assessment</p>
+        <div class="flex items-center justify-between text-sm mb-2.5">
+          <span class="font-medium text-slate-700">Progress</span>
+          <span id="progress-text" class="font-semibold text-[#0F766E]">0% complete</span>
+        </div>
+        <!-- 4 Quarter Segments -->
+        <div class="grid grid-cols-4 gap-1.5 mb-4">
+          <div id="seg-1" class="h-1.5 rounded-full bg-slate-200 transition-colors"></div>
+          <div id="seg-2" class="h-1.5 rounded-full bg-slate-200 transition-colors"></div>
+          <div id="seg-3" class="h-1.5 rounded-full bg-slate-200 transition-colors"></div>
+          <div id="seg-4" class="h-1.5 rounded-full bg-slate-200 transition-colors"></div>
+        </div>
+        <hr class="border-slate-200/80 mb-3" />
+
+        <!-- Step Checklist -->
+        <ul id="sidebar-steps" class="space-y-1 text-sm">
+          <li data-step="1" class="step-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-slate-600">
+            <span class="step-badge w-6 h-6 rounded-md bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">01</span>
+            <span>Basic information</span>
+          </li>
+          <li data-step="2" class="step-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-slate-600">
+            <span class="step-badge w-6 h-6 rounded-md bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">02</span>
+            <span>Health measurements</span>
+          </li>
+          <li data-step="3" class="step-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-slate-600">
+            <span class="step-badge w-6 h-6 rounded-md bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">03</span>
+            <span>Lifestyle assessment</span>
+          </li>
+          <li data-step="4" class="step-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-slate-600">
+            <span class="step-badge w-6 h-6 rounded-md bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">04</span>
+            <span>Health background</span>
+          </li>
+          <li data-step="5" class="step-item flex items-center gap-3 px-2.5 py-2 rounded-lg text-slate-600">
+            <span class="step-badge w-6 h-6 rounded-md bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">✓</span>
+            <span>Review answers</span>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Right Form Panel -->
+      <section class="lg:col-span-9 bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm">
+        <!-- STEP 0: CONSENT -->
+        <div id="step-0" class="survey-step space-y-6">
+          <div>
+            <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1.5">Before you begin</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#072A38]">Your consent matters</h2>
+            <p class="text-slate-600 mt-1 text-sm sm:text-base">Please read what participation involves before deciding whether to take part.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-[#EBF5F9] text-[#005A7A] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#072A38] text-sm">Why we ask</h3>
+                <p class="text-slate-600 text-sm">Your answers help researchers study patterns in health and everyday habits.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-[#EBF5F9] text-[#005A7A] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#072A38] text-sm">What you share</h3>
+                <p class="text-slate-600 text-sm">No names or contact details are requested. Please don't include identifying details in your answers.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-[#EBF5F9] text-[#005A7A] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#072A38] text-sm">You're in control</h3>
+                <p class="text-slate-600 text-sm">You can skip optional questions or stop before submitting. This survey supports research screening and does not replace a medical diagnosis.</p>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-[#F8FBFD] cursor-pointer hover:border-[#005A7A]/50 transition-colors">
+            <input id="consent-checkbox" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-[#005A7A] focus:ring-[#005A7A]" />
+            <span class="text-sm font-medium text-[#072A38]">I have read the information above and voluntarily agree to participate.</span>
+          </label>
+
+          <hr class="border-slate-200" />
+
+          <div class="flex justify-end">
+            <button id="btn-start" type="button" disabled
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] disabled:bg-slate-200 disabled:text-slate-500 text-white text-sm font-semibold transition-colors">
+              <span>Start assessment</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 1: BASIC INFORMATION -->
+        <div id="step-1" class="survey-step hidden space-y-6">
+          <div>
+            <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1.5">Step 01 of 04</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#072A38]">Basic information</h2>
+            <p class="text-slate-600 mt-1 text-sm">Provide your age and optional demographic details.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="input-age" class="block text-sm font-semibold text-[#072A38]">Age</label>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Your age in completed years.</p>
+              <div class="relative">
+                <input id="input-age" type="number" min="0" max="120" value="34" required
+                  class="w-full px-3.5 py-2.5 pr-16 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">years</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="input-blood-group" class="block text-sm font-semibold text-[#072A38]">Blood group</label>
+                <span class="text-xs text-slate-400">Optional</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Select only if you know it.</p>
+              <select id="input-blood-group"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm">
+                <option value="O">O (O+ / O-)</option>
+                <option value="A">A (A+ / A-)</option>
+                <option value="B">B (B+ / B-)</option>
+                <option value="AB">AB (AB+ / AB-)</option>
+                <option value="unknown">Prefer not to say / Unknown</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="input-bmi" class="block text-sm font-semibold text-[#072A38]">Body mass index (BMI)</label>
+                <span class="text-xs text-slate-400">Optional</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Only enter a BMI you already know.</p>
+              <div class="relative">
+                <input id="input-bmi" type="number" step="0.1" min="10" max="70" placeholder="Leave blank if unknown (default 26)"
+                  class="w-full px-3.5 py-2.5 pr-16 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">kg/m²</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-[#E6F4F1] text-[#0F5132]">
+            <svg class="w-5 h-5 shrink-0 mt-0.5 text-[#0F766E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <div class="text-sm">
+              <p class="font-semibold text-[#072A38]">No identifying details</p>
+              <p class="text-slate-600 text-xs mt-0.5">The survey doesn't ask for your name, phone number, or email address.</p>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div class="flex items-center justify-between">
+            <button type="button" data-prev="0" class="btn-prev px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-[#072A38] hover:bg-slate-50">← Back</button>
+            <button type="button" data-next="2" class="btn-next px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: HEALTH MEASUREMENTS -->
+        <div id="step-2" class="survey-step hidden space-y-6">
+          <div>
+            <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1.5">Step 02 of 04</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#072A38]">Health measurements</h2>
+            <p class="text-slate-600 mt-1 text-sm">Use values from a recent reading or health record.</p>
+          </div>
+
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-[#EBF5F9] text-[#072A38]">
+            <svg class="w-5 h-5 shrink-0 mt-0.5 text-[#005A7A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <div class="text-sm">
+              <p class="font-semibold">Not sure of a measurement?</p>
+              <p class="text-slate-600 text-xs mt-0.5">Choose "I don't know" rather than entering an estimate—we'll use the clinical cohort baseline.</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <!-- Systolic BP -->
+            <div>
+              <label for="input-bp" class="block text-sm font-semibold text-[#072A38]">Systolic blood pressure</label>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">The top number on a blood pressure reading.</p>
+              <div class="relative">
+                <input id="input-bp" type="number" min="20" max="260" value="118"
+                  class="w-full px-3.5 py-2.5 pr-16 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm disabled:bg-slate-100 disabled:text-slate-400" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">mmHg</span>
+              </div>
+              <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" id="unknown-bp" data-target="input-bp" class="unknown-toggle rounded border-slate-300 text-[#0F766E] focus:ring-[#0F766E]" />
+                <span>I don't know</span>
+              </label>
+            </div>
+
+            <!-- Total Cholesterol -->
+            <div>
+              <label for="input-chol" class="block text-sm font-semibold text-[#072A38]">Total cholesterol</label>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Use the total value from your lab report.</p>
+              <div class="relative">
+                <input id="input-chol" type="number" min="80" max="400" value="199"
+                  class="w-full px-3.5 py-2.5 pr-16 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm disabled:bg-slate-100 disabled:text-slate-400" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">mg/dL</span>
+              </div>
+              <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" id="unknown-chol" data-target="input-chol" class="unknown-toggle rounded border-slate-300 text-[#0F766E] focus:ring-[#0F766E]" />
+                <span>I don't know</span>
+              </label>
+            </div>
+
+            <!-- Blood Glucose -->
+            <div>
+              <label for="input-glucose" class="block text-sm font-semibold text-[#072A38]">Blood glucose</label>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Use a value from a recent reading.</p>
+              <div class="relative">
+                <input id="input-glucose" type="number" min="40" max="400" value="100"
+                  class="w-full px-3.5 py-2.5 pr-16 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm disabled:bg-slate-100 disabled:text-slate-400" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">mg/dL</span>
+              </div>
+              <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" id="unknown-glucose" data-target="input-glucose" class="unknown-toggle rounded border-slate-300 text-[#0F766E] focus:ring-[#0F766E]" />
+                <span>I don't know</span>
+              </label>
+            </div>
+
+            <!-- Resting Heart Rate -->
+            <div>
+              <label for="input-hr" class="block text-sm font-semibold text-[#072A38]">Resting heart rate</label>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Beats per minute while at rest.</p>
+              <div class="relative">
+                <input id="input-hr" type="number" min="30" max="220" value="72"
+                  class="w-full px-3.5 py-2.5 pr-16 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm disabled:bg-slate-100 disabled:text-slate-400" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">bpm</span>
+              </div>
+              <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" id="unknown-hr" data-target="input-hr" class="unknown-toggle rounded border-slate-300 text-[#0F766E] focus:ring-[#0F766E]" />
+                <span>I don't know</span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div class="flex items-center justify-between">
+            <button type="button" data-prev="1" class="btn-prev px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-[#072A38] hover:bg-slate-50">← Back</button>
+            <button type="button" data-next="3" class="btn-next px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: LIFESTYLE ASSESSMENT -->
+        <div id="step-3" class="survey-step hidden space-y-6">
+          <div>
+            <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1.5">Step 03 of 04</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#072A38]">Lifestyle assessment</h2>
+            <p class="text-slate-600 mt-1 text-sm">Think about a typical day or week in the past month.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="input-sleep" class="block text-sm font-semibold text-[#072A38] mb-1.5">Average sleep</label>
+              <div class="relative">
+                <input id="input-sleep" type="number" step="0.5" min="0" max="24" value="7"
+                  class="w-full px-3.5 py-2.5 pr-20 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400">h / night</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-exercise" class="block text-sm font-semibold text-[#072A38] mb-1.5">Exercise</label>
+              <div class="relative">
+                <input id="input-exercise" type="number" step="0.5" min="0" max="40" value="2"
+                  class="w-full px-3.5 py-2.5 pr-20 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400">h / week</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-water" class="block text-sm font-semibold text-[#072A38] mb-1.5">Daily water intake</label>
+              <div class="relative">
+                <input id="input-water" type="number" step="0.1" min="0" max="20" value="3.5"
+                  class="w-full px-3.5 py-2.5 pr-16 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm" />
+                <span class="absolute right-3.5 top-2.5 text-xs text-slate-400">L / day</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-activity" class="block text-sm font-semibold text-[#072A38] mb-1.5">Physical activity</label>
+              <select id="input-activity"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm">
+                <option value="0">Low</option>
+                <option value="1" selected>Moderate</option>
+                <option value="2">High</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Stress level slider -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <span class="text-sm font-semibold text-[#072A38]">Stress level</span>
+                <span class="text-xs text-slate-400 ml-2">Optional</span>
+              </div>
+              <span id="stress-badge" class="px-2.5 py-0.5 rounded-full bg-[#E6F4F1] text-[#0F766E] text-xs font-bold">5 / 10</span>
+            </div>
+            <input id="input-stress" type="range" min="1" max="10" value="5" class="w-full accent-[#0F766E] cursor-pointer" />
+            <div class="flex justify-between text-xs text-slate-500 mt-1">
+              <span>1 · Very low</span>
+              <span>10 · Very high</span>
+            </div>
+            <button id="btn-stress-skip" type="button" class="text-xs font-semibold text-[#005A7A] hover:underline mt-1.5">Prefer not to say</button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="input-diet" class="block text-sm font-semibold text-[#072A38] mb-1.5">General diet</label>
+              <select id="input-diet"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm">
+                <option value="0">Needs improvement / Irregular</option>
+                <option value="1" selected>Mostly balanced</option>
+                <option value="2">Balanced &amp; nutrient-rich</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-diet-type" class="block text-sm font-semibold text-[#072A38]">Dietary preference</label>
+                <span class="text-xs text-slate-400">Optional</span>
+              </div>
+              <select id="input-diet-type"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm">
+                <option value="standard">Standard / Omnivore</option>
+                <option value="vegetarian" selected>Vegetarian</option>
+                <option value="vegan">Vegan</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-sm font-semibold text-[#072A38]">Tobacco and alcohol</h3>
+              <p class="text-xs text-slate-500">These questions are optional.</p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold text-[#072A38]">Smoking status</span>
+                <span class="text-xs text-slate-400">Optional</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer text-sm has-[:checked]:border-[#0F766E] has-[:checked]:bg-[#E6F4F1]">
+                  <input type="radio" name="smoking" value="0" checked class="accent-[#0F766E]" />
+                  <span>Never</span>
+                </label>
+                <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer text-sm has-[:checked]:border-[#0F766E] has-[:checked]:bg-[#E6F4F1]">
+                  <input type="radio" name="smoking" value="1" class="accent-[#0F766E]" />
+                  <span>Former</span>
+                </label>
+                <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer text-sm has-[:checked]:border-[#0F766E] has-[:checked]:bg-[#E6F4F1]">
+                  <input type="radio" name="smoking" value="2" class="accent-[#0F766E]" />
+                  <span>Current</span>
+                </label>
+                <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer text-sm has-[:checked]:border-[#0F766E] has-[:checked]:bg-[#E6F4F1]">
+                  <input type="radio" name="smoking" value="1_skip" class="accent-[#0F766E]" />
+                  <span>Prefer not to say</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-alcohol" class="block text-sm font-semibold text-[#072A38]">Alcohol use</label>
+                <span class="text-xs text-slate-400">Optional</span>
+              </div>
+              <select id="input-alcohol"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm">
+                <option value="1" selected>Prefer not to say</option>
+                <option value="0">None</option>
+                <option value="1_occ">Occasional</option>
+                <option value="2">Regular</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div class="flex items-center justify-between">
+            <button type="button" data-prev="2" class="btn-prev px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-[#072A38] hover:bg-slate-50">← Back</button>
+            <button type="button" data-next="4" class="btn-next px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: HEALTH BACKGROUND -->
+        <div id="step-4" class="survey-step hidden space-y-6">
+          <div>
+            <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1.5">Step 04 of 04</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#072A38]">Health background</h2>
+            <p class="text-slate-600 mt-1 text-sm">Share only what you feel comfortable sharing. All questions on this step are optional.</p>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="input-medical-history" class="block text-sm font-semibold text-[#072A38]">Previous medical history</label>
+                <span class="text-xs text-slate-400">Optional</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Choose the option that best describes your history.</p>
+              <select id="input-medical-history"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm">
+                <option value="1" selected>Prefer not to say</option>
+                <option value="0">No significant medical history</option>
+                <option value="2">Prior or chronic medical condition</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="input-allergies" class="block text-sm font-semibold text-[#072A38]">Known allergies</label>
+                <span class="text-xs text-slate-400">Optional</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Select "None known" only if you have no known allergies.</p>
+              <select id="input-allergies"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm">
+                <option value="0" selected>None known</option>
+                <option value="1">Mild / seasonal allergies</option>
+                <option value="2">Severe or multiple allergies</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="input-mental-health" class="block text-sm font-semibold text-[#072A38]">General mental well-being</label>
+                <span class="text-xs text-slate-400">Optional</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">Thinking about the past two weeks. You may choose "Prefer not to say".</p>
+              <select id="input-mental-health"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30 focus:border-[#005A7A] text-sm">
+                <option value="1" selected>Prefer not to say</option>
+                <option value="0">Good / Balanced</option>
+                <option value="1_fair">Fair / Occasional stress</option>
+                <option value="2">Needs support / Persistent strain</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div class="flex items-center justify-between">
+            <button type="button" data-prev="3" class="btn-prev px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-[#072A38] hover:bg-slate-50">← Back</button>
+            <button type="button" data-next="5" class="btn-next px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 5: REVIEW ANSWERS -->
+        <div id="step-5" class="survey-step hidden space-y-5">
+          <div>
+            <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1.5">Final Check</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#072A38]">Review your answers</h2>
+            <p class="text-slate-600 mt-1 text-sm">Verify your responses before submitting for ML health risk evaluation.</p>
+          </div>
+
+          <div id="review-cards" class="space-y-4"></div>
+
+          <div id="submit-error" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+
+          <hr class="border-slate-200" />
+
+          <div class="flex items-center justify-between">
+            <button type="button" data-prev="4" class="btn-prev px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-[#072A38] hover:bg-slate-50">← Back</button>
+            <button id="btn-submit" type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold transition-colors">
+              <span>Submit assessment ✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 6: SUBMITTED + REAL-TIME RISK SCORE RESULT CARD -->
+        <div id="step-6" class="survey-step hidden space-y-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-[#E6F4F1] text-[#0F766E] flex items-center justify-center text-xl font-bold">✓</div>
+            <div>
+              <p class="text-xs font-bold tracking-[0.14em] text-[#0F766E] uppercase">100% Complete</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#072A38]">Assessment submitted</h2>
+            </div>
+          </div>
+
+          <!-- Real-Time Risk Score Result Card -->
+          <div id="result-card" class="rounded-2xl border border-slate-200 bg-gradient-to-br from-[#F8FBFD] to-white p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">XGBoost Clinical Prediction</p>
+                <div class="flex items-center gap-3 mt-1">
+                  <span id="res-label" class="font-display text-2xl font-bold text-[#072A38]">—</span>
+                  <span id="res-tier-badge" class="px-3 py-1 rounded-full text-xs font-bold">—</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Risk Probability</p>
+                <p id="res-prob" class="font-display text-3xl font-extrabold text-[#005A7A]">—%</p>
+              </div>
+            </div>
+
+            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+              <div id="res-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-1 text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/80">
+                <p class="text-xs text-slate-500">Clinical Trial Screening</p>
+                <p id="res-eligibility" class="font-semibold text-[#072A38] mt-0.5">—</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/80">
+                <p class="text-xs text-slate-500">NeonDB Record ID</p>
+                <p id="res-record-id" class="font-semibold text-[#072A38] mt-0.5">—</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-[#E6F4F1] text-[#0F5132]">
+            <svg class="w-5 h-5 shrink-0 mt-0.5 text-[#0F766E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Your anonymized 22-indicator record and risk stratification have been securely stored in NovaGen's NeonDB research database. This screening supports population research and is not a medical diagnosis.
+            </p>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-restart" type="button" class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-[#072A38] hover:bg-slate-50">
+              ← Back to start
+            </button>
+            <a href="/dashboard" class="px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold">
+              View Research Dashboard →
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Platform Footer -->
+  <footer class="border-t border-slate-200/80 bg-white py-4">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>NovaGen Survey Hub</span>
+      <span>Research only · Not medical advice</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/survey.js"></script>
+</body>
+</html>

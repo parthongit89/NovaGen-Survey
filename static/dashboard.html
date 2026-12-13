@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Dashboard — NovaGen Survey Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F6FAFC] text-[#0F2937] font-sans antialiased">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 text-lg font-display font-bold text-[#072A38]">
+        <span class="w-7 h-7 rounded-md bg-[#005A7A] text-white flex items-center justify-center text-xs font-bold">N</span>
+        <span>NovaGen Survey Hub</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="/" class="text-sm font-medium text-slate-600 hover:text-[#005A7A]">Home</a>
+        <a href="/survey" class="px-4 py-2 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold transition-colors">
+          + New Assessment
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-9 space-y-7">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-[0.15em] text-[#0F766E] uppercase mb-1">Population Health Analytics</p>
+        <h1 class="font-display text-3xl font-bold text-[#072A38]">Survey History &amp; Risk Stratification</h1>
+        <p class="text-slate-600 text-sm mt-1">Live cohort records and XGBoost risk predictions stored in NeonDB PostgreSQL.</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <select id="filter-tier" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#005A7A]/30">
+          <option value="">All Risk Tiers</option>
+          <option value="Low Risk">Low Risk</option>
+          <option value="Moderate Risk">Moderate Risk</option>
+          <option value="High Risk">High Risk</option>
+        </select>
+        <button id="btn-refresh" type="button" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-[#072A38]">
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Submissions</p>
+        <p id="kpi-total" class="font-display text-3xl font-bold text-[#072A38] mt-2">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Healthy Cohort (0)</p>
+        <p id="kpi-healthy" class="font-display text-3xl font-bold text-[#0F766E] mt-2">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Unhealthy Flagged (1)</p>
+        <p id="kpi-unhealthy" class="font-display text-3xl font-bold text-rose-600 mt-2">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mean Risk Probability</p>
+        <p id="kpi-avg-risk" class="font-display text-3xl font-bold text-[#005A7A] mt-2">—%</p>
+      </div>
+    </div>
+
+    <!-- Tier Breakdown Bar -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display text-base font-bold text-[#072A38]">Risk Tier Distribution</h2>
+        <div id="tier-legend" class="flex flex-wrap gap-4 text-xs font-medium text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>Low Risk: <strong id="tier-low">0</strong></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Moderate Risk: <strong id="tier-mod">0</strong></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>High Risk: <strong id="tier-high">0</strong></span>
+        </div>
+      </div>
+      <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex">
+        <div id="bar-low" class="bg-[#0D9488] h-full transition-all duration-500" style="width: 0%"></div>
+        <div id="bar-mod" class="bg-amber-500 h-full transition-all duration-500" style="width: 0%"></div>
+        <div id="bar-high" class="bg-rose-600 h-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Records Table -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="font-display text-base font-bold text-[#072A38]">Stored Survey Submissions</h2>
+        <span id="record-count" class="text-xs text-slate-500">Loading...</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+            <tr>
+              <th class="py-3 px-4 font-semibold">ID</th>
+              <th class="py-3 px-4 font-semibold">Timestamp</th>
+              <th class="py-3 px-4 font-semibold">Age / BMI</th>
+              <th class="py-3 px-4 font-semibold">Vitals (BP / Chol / Gluc / HR)</th>
+              <th class="py-3 px-4 font-semibold">Sleep / Exercise</th>
+              <th class="py-3 px-4 font-semibold">Prediction</th>
+              <th class="py-3 px-4 font-semibold">Risk Score</th>
+              <th class="py-3 px-4 font-semibold">Tier</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="8" class="py-8 text-center text-slate-400">Loading survey records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200/80 bg-white py-4">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>NovaGen Survey Hub</span>
+      <span>NeonDB PostgreSQL · XGBoost Risk Stratification</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
