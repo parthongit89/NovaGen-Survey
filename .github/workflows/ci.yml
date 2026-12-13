@@ -28,4 +28,4 @@ jobs:
         env:
           DATABASE_URL: sqlite:///./ci_test.db
         run: |
-          pytest -v tests/test_app.py
+          python -m pytest -v tests/test_app.py
