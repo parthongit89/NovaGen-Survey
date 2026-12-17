@@ -48,21 +48,36 @@
         <a href="/dashboard" class="hover:text-[#005A7A] transition-colors">Research Dashboard</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="/dashboard" class="md:hidden text-sm font-medium text-[#005A7A] hover:underline">Dashboard</a>
-        <a href="/survey" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold shadow-sm transition-colors">
+      <div class="flex items-center gap-2.5">
+        <a href="/survey" class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold shadow-sm transition-colors">
           Explore Surveys
         </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
     </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-2 text-sm font-medium text-slate-700">
+      <a href="/" class="block py-2 text-[#005A7A] font-semibold">Home</a>
+      <a href="#how-it-works" class="block py-2 hover:text-[#005A7A]">How It Works</a>
+      <a href="#about" class="block py-2 hover:text-[#005A7A]">About</a>
+      <a href="/dashboard" class="block py-2 hover:text-[#005A7A]">Research Dashboard</a>
+    </div>
   </header>
+  <script>
+    document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
+      document.getElementById("mobile-menu")?.classList.toggle("hidden");
+    });
+  </script>
 
   <!-- Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-br from-white via-[#F7FBFC] to-[#EBF5F9]">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-6 space-y-6 z-10">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F4F1] text-[#0F766E] text-xs font-semibold tracking-wide uppercase">
-          Population Health Research · ML Screening
+          Population Health Research
         </span>
         <h1 class="font-display text-4xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#072A38]">
           Your Voice Matters in Advancing Healthcare.
