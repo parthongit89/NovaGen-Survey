@@ -155,6 +155,11 @@ def serve_survey() -> FileResponse:
     return FileResponse(STATIC_DIR / "survey.html")
 
 
+@app.get("/model-insights")
+def serve_model_insights() -> FileResponse:
+    return FileResponse(STATIC_DIR / "model-insights.html")
+
+
 @app.get("/dashboard")
 def serve_dashboard() -> FileResponse:
-    return FileResponse(STATIC_DIR / "dashboard.html")
+    return FileResponse(STATIC_DIR / "model-insights.html")
