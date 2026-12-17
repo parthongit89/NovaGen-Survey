@@ -21,234 +21,273 @@
     }
   </script>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F6FAFC] text-[#0F2937] font-sans antialiased">
+<body class="min-h-screen flex flex-col bg-white text-[#0F2937] font-sans antialiased">
 
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
       <a href="/" class="text-lg font-display font-bold text-[#072A38] tracking-tight">
         NovaGen Survey Hub
       </a>
-      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600">
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="/" class="hover:text-[#005A7A] transition-colors">Home</a>
-        <a href="/model-insights" class="px-3 py-1.5 rounded-lg bg-[#EBF5F9] text-[#005A7A] font-semibold">Model Insights</a>
-        <a href="/survey" class="px-4 py-2 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white font-semibold transition-colors">
+        <a href="/model-insights" class="px-3.5 py-2 rounded-lg bg-[#EBF5F9] text-[#005A7A] font-semibold">Model Insights</a>
+        <a href="#xgboost-model" class="hover:text-[#005A7A] transition-colors">XGBoost</a>
+        <a href="#evaluation-metrics" class="hover:text-[#005A7A] transition-colors">Metrics</a>
+        <a href="#reliability-privacy" class="hover:text-[#005A7A] transition-colors">Privacy</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <a href="/survey" class="px-4 sm:px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-sm font-semibold transition-colors">
           Explore Surveys
         </a>
-      </nav>
-      <a href="/survey" class="sm:hidden px-3.5 py-2 rounded-lg bg-[#005A7A] text-white text-xs font-semibold">
-        Take Survey
-      </a>
-    </div>
-  </header>
-
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
-
-    <!-- Page Intro -->
-    <div class="space-y-3">
-      <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E6F4F1] text-[#0F766E] text-xs font-semibold tracking-wide uppercase">
-        Transparency &amp; Methodology
-      </span>
-      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#072A38] tracking-tight">
-        Model Insights
-      </h1>
-      <p class="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
-        A plain-language overview of the machine learning model behind NovaGen Survey Hub, how its accuracy is tested, and how your survey data is protected.
-      </p>
-      <div class="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
-        <a href="#xgboost-model" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[#005A7A] hover:bg-slate-50">1. XGBoost Model</a>
-        <a href="#evaluation-metrics" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[#005A7A] hover:bg-slate-50">2. Evaluation Metrics</a>
-        <a href="#reliability-privacy" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[#005A7A] hover:bg-slate-50">3. Reliability &amp; Privacy</a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
     </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-2 text-sm font-medium text-slate-700">
+      <a href="/" class="block py-2 hover:text-[#005A7A]">Home</a>
+      <a href="/model-insights" class="block py-2 text-[#005A7A] font-semibold">Model Insights</a>
+      <a href="#xgboost-model" class="block py-2 hover:text-[#005A7A]">XGBoost Model</a>
+      <a href="#evaluation-metrics" class="block py-2 hover:text-[#005A7A]">Evaluation Metrics</a>
+      <a href="#reliability-privacy" class="block py-2 hover:text-[#005A7A]">Reliability &amp; Privacy</a>
+    </div>
+  </header>
+  <script>
+    document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
+      document.getElementById("mobile-menu")?.classList.toggle("hidden");
+    });
+  </script>
 
-    <!-- SECTION 1: MACHINE LEARNING MODEL (XGBOOST) -->
-    <section id="xgboost-model" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1">Section 01</p>
-          <h2 class="font-display text-2xl font-bold text-[#072A38]">Machine Learning Model: XGBoost</h2>
+  <!-- Page Hero Band -->
+  <section class="bg-gradient-to-br from-white via-[#F7FBFC] to-[#EBF5F9] border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-14 lg:py-20">
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E6F4F1] text-[#0F766E] text-xs font-semibold tracking-wide uppercase">
+          Transparency &amp; Methodology
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-[#072A38] tracking-tight leading-tight">
+          Model Insights
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          A clear, plain-language look at how NovaGen's XGBoost model evaluates 22 health indicators, how its accuracy is verified, and how participant privacy is protected.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2 text-sm font-semibold">
+          <a href="#xgboost-model" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-[#072A38] hover:border-[#005A7A] hover:text-[#005A7A] transition-colors">01 · XGBoost Model</a>
+          <a href="#evaluation-metrics" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-[#072A38] hover:border-[#005A7A] hover:text-[#005A7A] transition-colors">02 · Evaluation Metrics</a>
+          <a href="#reliability-privacy" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-[#072A38] hover:border-[#005A7A] hover:text-[#005A7A] transition-colors">03 · Reliability &amp; Privacy</a>
         </div>
-        <a href="https://xgboost.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EBF5F9] text-[#005A7A] text-xs font-semibold hover:bg-[#dceef5] transition-colors">
-          <span>XGBoost Official Docs</span>
-          <span>↗</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: MACHINE LEARNING MODEL (XGBOOST) — Full-width White Editorial Band -->
+  <section id="xgboost-model" class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-4 space-y-4">
+        <p class="text-xs font-bold tracking-[0.16em] text-[#005A7A] uppercase">Section 01</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#072A38] leading-tight">
+          Machine Learning Model: XGBoost
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          NovaGen Survey Hub uses a tuned <strong class="text-[#072A38]">XGBClassifier</strong> trained on 22 clinical, lifestyle, and demographic indicators.
+        </p>
+        <div class="pt-2">
+          <a href="https://xgboost.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EBF5F9] text-[#005A7A] text-sm font-semibold hover:bg-[#dceef5] transition-colors">
+            <span>XGBoost Official Docs</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 divide-y divide-slate-200 border-y border-slate-200">
+        <div class="py-7 grid sm:grid-cols-12 gap-4 items-baseline">
+          <h3 class="sm:col-span-4 font-display text-lg font-bold text-[#072A38]">Why we use it</h3>
+          <p class="sm:col-span-8 text-slate-600 text-base leading-relaxed">
+            XGBoost is fast, reliable, and built specifically for structured tabular data—handling physiological measurements alongside lifestyle choices with high accuracy.
+          </p>
+        </div>
+
+        <div class="py-7 grid sm:grid-cols-12 gap-4 items-baseline">
+          <h3 class="sm:col-span-4 font-display text-lg font-bold text-[#072A38]">Why it is needed</h3>
+          <p class="sm:col-span-8 text-slate-600 text-base leading-relaxed">
+            Reviewing 22 health indicators manually across thousands of participants is slow and inconsistent—the model provides instant, standardized risk screening for every submission.
+          </p>
+        </div>
+
+        <div class="py-7 grid sm:grid-cols-12 gap-4 items-baseline">
+          <h3 class="sm:col-span-4 font-display text-lg font-bold text-[#072A38]">How it works</h3>
+          <p class="sm:col-span-8 text-slate-600 text-base leading-relaxed">
+            It builds 200 small decision trees one after another, where each new tree corrects the errors of the earlier trees to predict <strong class="text-[#072A38]">Healthy (0)</strong> or <strong class="text-[#072A38]">Unhealthy (1)</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EVALUATION METRICS — Full-width Soft Ice Band -->
+  <section id="evaluation-metrics" class="bg-[#F2F8FB] py-16 lg:py-24 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-2xl space-y-2">
+          <p class="text-xs font-bold tracking-[0.16em] text-[#005A7A] uppercase">Section 02</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#072A38]">Evaluation Metrics (Testing &amp; Verification)</h2>
+          <p class="text-slate-600 text-base">
+            Tested on <strong>1,910 unseen participant records</strong> (20% held-out split from 9,549 cleaned records).
+          </p>
+        </div>
+        <a href="/survey" class="self-start lg:self-auto inline-flex items-center px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-semibold text-[#005A7A] hover:bg-slate-50 transition-colors">
+          Try the Survey →
         </a>
       </div>
 
-      <div class="grid sm:grid-cols-3 gap-5">
-        <div class="p-5 rounded-xl bg-[#F8FBFD] border border-slate-200/80 space-y-2">
-          <h3 class="font-display font-bold text-[#072A38] text-base">Why we use it</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            XGBoost is fast, highly accurate on structured health numbers (like age, blood pressure, and sleep), and handles mixed numeric and yes/no inputs cleanly.
-          </p>
+      <!-- Wide 4-column Stat Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+        <div class="p-6 sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Test Accuracy</p>
+          <p class="font-display text-4xl font-extrabold text-[#072A38] mt-2">95%</p>
+          <p class="text-xs text-slate-500 mt-1">94.82% exact across 1,910 records</p>
         </div>
-
-        <div class="p-5 rounded-xl bg-[#F8FBFD] border border-slate-200/80 space-y-2">
-          <h3 class="font-display font-bold text-[#072A38] text-base">Why it is needed</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Checking 22 health and lifestyle indicators manually is slow and inconsistent—the model gives researchers a fast, repeatable risk classification for every survey.
-          </p>
+        <div class="p-6 sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#005A7A]">Healthy (Class 0)</p>
+          <p class="font-display text-4xl font-extrabold text-[#072A38] mt-2">0.95 <span class="text-base font-semibold text-slate-500">F1</span></p>
+          <p class="text-xs text-slate-500 mt-1">Precision 0.94 · Recall 0.95 (900 rows)</p>
         </div>
-
-        <div class="p-5 rounded-xl bg-[#F8FBFD] border border-slate-200/80 space-y-2">
-          <h3 class="font-display font-bold text-[#072A38] text-base">How it works</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            It builds 200 small decision trees one after another, where each new tree learns from the earlier trees' mistakes to output a Healthy (0) or Unhealthy (1) score.
-          </p>
+        <div class="p-6 sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#005A7A]">Unhealthy (Class 1)</p>
+          <p class="font-display text-4xl font-extrabold text-[#072A38] mt-2">0.95 <span class="text-base font-semibold text-slate-500">F1</span></p>
+          <p class="text-xs text-slate-500 mt-1">Precision 0.96 · Recall 0.95 (1,010 rows)</p>
+        </div>
+        <div class="p-6 sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Macro / Weighted Avg</p>
+          <p class="font-display text-4xl font-extrabold text-[#072A38] mt-2">0.95</p>
+          <p class="text-xs text-slate-500 mt-1">Consistent across both classes</p>
         </div>
       </div>
-    </section>
 
-    <!-- SECTION 2: EVALUATION METRICS -->
-    <section id="evaluation-metrics" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
-      <div>
-        <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1">Section 02</p>
-        <h2 class="font-display text-2xl font-bold text-[#072A38]">Evaluation Metrics (Testing &amp; Verification)</h2>
-        <p class="text-sm text-slate-600 mt-1">
-          The model was tested on <strong>1,910 unseen participant records</strong> (20% of 9,549 cleaned records) to verify real-world performance.
+      <!-- Wide Editorial Table of Metrics + Simple Examples -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="py-4 px-6 font-semibold w-1/5">Metric</th>
+                <th class="py-4 px-6 font-semibold w-1/6">Achieved Score</th>
+                <th class="py-4 px-6 font-semibold w-1/3">What It Means (Simple Language)</th>
+                <th class="py-4 px-6 font-semibold">Real Example on Test Data</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr>
+                <td class="py-5 px-6 font-display font-bold text-[#072A38]">Accuracy</td>
+                <td class="py-5 px-6 font-semibold text-[#0F766E]">95% (94.82%)</td>
+                <td class="py-5 px-6 text-slate-600">How often the model's prediction is right overall.</td>
+                <td class="py-5 px-6 text-slate-600">Out of 1,910 test participants, ~1,811 received the exact right label.</td>
+              </tr>
+              <tr>
+                <td class="py-5 px-6 font-display font-bold text-[#072A38]">Precision</td>
+                <td class="py-5 px-6 font-semibold text-[#005A7A]">0.94 (Healthy)<br/>0.96 (Unhealthy)</td>
+                <td class="py-5 px-6 text-slate-600">When the model flags a group, how often it is truly right (keeps false alarms low).</td>
+                <td class="py-5 px-6 text-slate-600">Out of 100 people flagged Unhealthy, 96 truly are—very few false alarms.</td>
+              </tr>
+              <tr>
+                <td class="py-5 px-6 font-display font-bold text-[#072A38]">Recall</td>
+                <td class="py-5 px-6 font-semibold text-[#005A7A]">0.95 (Both)</td>
+                <td class="py-5 px-6 text-slate-600">Out of everyone who truly belongs to a group, how many the model successfully catches.</td>
+                <td class="py-5 px-6 text-slate-600">Out of 100 Unhealthy participants, the model correctly catches 95 of them.</td>
+              </tr>
+              <tr>
+                <td class="py-5 px-6 font-display font-bold text-[#072A38]">F1-Score</td>
+                <td class="py-5 px-6 font-semibold text-[#0F766E]">0.95 (Macro &amp; Weighted)</td>
+                <td class="py-5 px-6 text-slate-600">A single balanced score combining Precision and Recall.</td>
+                <td class="py-5 px-6 text-slate-600">0.95 confirms strong, balanced performance across Healthy (900) and Unhealthy (1,010).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: RELIABILITY, PRIVACY & VERIFICATION — Full-width Deep Teal Band -->
+  <section id="reliability-privacy" class="bg-[#0B4F6C] text-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <p class="text-xs font-bold tracking-[0.16em] text-[#7DD3FC] uppercase">Section 03</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+          Reliability, Privacy &amp; Verification.
+        </h2>
+        <p class="text-slate-200 text-base leading-relaxed">
+          NovaGen Survey Hub is engineered for transparent population health research—never commercial data collection.
         </p>
-      </div>
-
-      <!-- Score Summary Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-4 rounded-xl bg-[#E6F4F1] border border-[#0F766E]/15">
-          <p class="text-xs font-semibold text-[#0F766E] uppercase">Test Accuracy</p>
-          <p class="font-display text-3xl font-extrabold text-[#072A38] mt-1">95%</p>
-          <p class="text-[11px] text-slate-600 mt-0.5">94.82% exact on 1,910 rows</p>
-        </div>
-        <div class="p-4 rounded-xl bg-[#F8FBFD] border border-slate-200">
-          <p class="text-xs font-semibold text-[#005A7A] uppercase">Healthy (Class 0)</p>
-          <p class="font-display text-2xl font-bold text-[#072A38] mt-1">F1: 0.95</p>
-          <p class="text-[11px] text-slate-600 mt-0.5">Precision 0.94 · Recall 0.95</p>
-        </div>
-        <div class="p-4 rounded-xl bg-[#F8FBFD] border border-slate-200">
-          <p class="text-xs font-semibold text-[#005A7A] uppercase">Unhealthy (Class 1)</p>
-          <p class="font-display text-2xl font-bold text-[#072A38] mt-1">F1: 0.95</p>
-          <p class="text-[11px] text-slate-600 mt-0.5">Precision 0.96 · Recall 0.95</p>
-        </div>
-        <div class="p-4 rounded-xl bg-[#F8FBFD] border border-slate-200">
-          <p class="text-xs font-semibold text-[#005A7A] uppercase">Macro / Weighted F1</p>
-          <p class="font-display text-3xl font-extrabold text-[#072A38] mt-1">0.95</p>
-          <p class="text-[11px] text-slate-600 mt-0.5">Balanced across both classes</p>
-        </div>
-      </div>
-
-      <!-- Plain-language explanations with examples -->
-      <div class="grid sm:grid-cols-2 gap-4 text-sm">
-        <div class="p-4 rounded-xl border border-slate-200/80 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-[#072A38]">Accuracy — 95%</h3>
-            <span class="text-xs font-bold text-[#0F766E]">Overall Correctness</span>
-          </div>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            <strong>What it means:</strong> Out of every 100 test participants, the model correctly classifies about 95 of them.
-            <br/><strong>Example:</strong> Across 1,910 test records, ~1,811 predictions matched the true health label.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl border border-slate-200/80 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-[#072A38]">Precision — 0.94 (Healthy) / 0.96 (Unhealthy)</h3>
-            <span class="text-xs font-bold text-[#005A7A]">False-Alarm Control</span>
-          </div>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            <strong>What it means:</strong> When the model flags someone as Unhealthy, how often is it actually right?
-            <br/><strong>Example:</strong> Out of 100 people flagged Unhealthy, 96 truly are—keeping false alarms very low.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl border border-slate-200/80 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-[#072A38]">Recall — 0.95 (Both Classes)</h3>
-            <span class="text-xs font-bold text-[#005A7A]">Detection Coverage</span>
-          </div>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            <strong>What it means:</strong> Out of all people who truly belong to a group, how many did the model successfully catch?
-            <br/><strong>Example:</strong> Out of 100 Unhealthy participants, the model catches 95 of them.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl border border-slate-200/80 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-[#072A38]">F1-Score — 0.95 (Macro &amp; Weighted)</h3>
-            <span class="text-xs font-bold text-[#0F766E]">Balanced Score</span>
-          </div>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            <strong>What it means:</strong> Combines Precision and Recall into one score so neither false alarms nor missed cases are hidden.
-            <br/><strong>Example:</strong> A 0.95 F1 shows the model performs equally well for both Healthy (900) and Unhealthy (1,010) groups.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: RELIABILITY, PRIVACY & VERIFICATION -->
-    <section id="reliability-privacy" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
-      <div>
-        <p class="text-xs font-bold tracking-[0.14em] text-[#005A7A] uppercase mb-1">Section 03</p>
-        <h2 class="font-display text-2xl font-bold text-[#072A38]">Reliability, Privacy &amp; Verification</h2>
-        <p class="text-sm text-slate-600 mt-1">How NovaGen Survey Hub protects participant trust and verifies every deployment.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-4 text-sm">
-        <div class="p-4 rounded-xl bg-[#F8FBFD] border border-slate-200/80 space-y-1">
-          <h3 class="font-semibold text-[#072A38]">Project Purpose</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Built for population health research and clinical trial eligibility screening—helping researchers study lifestyle and vital patterns without providing medical diagnoses.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#F8FBFD] border border-slate-200/80 space-y-1">
-          <h3 class="font-semibold text-[#072A38]">Training &amp; Sample Data Collection</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Trained on 9,549 cleaned, anonymized records across 22 clinical, lifestyle, and demographic indicators; optional fields use cohort baselines when unknown.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#E6F4F1] border border-[#0F766E]/15 space-y-1">
-          <h3 class="font-semibold text-[#072A38]">We Never Sell Your Data</h3>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            No names, emails, or phone numbers are collected. Submitted responses are used strictly for research analytics and are never sold or shared with advertisers.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#E6F4F1] border border-[#0F766E]/15 space-y-1">
-          <h3 class="font-semibold text-[#072A38]">Encrypted Data &amp; Automated CI</h3>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            All traffic runs over HTTPS/TLS, and records are stored in NeonDB PostgreSQL with SSL encryption (<code class="bg-white/70 px-1 rounded">sslmode=require</code>). Every code push is verified via GitHub Actions.
-          </p>
-        </div>
-      </div>
-
-      <!-- Backlinks -->
-      <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+        <div class="pt-3 flex flex-wrap gap-3">
           <a href="https://github.com/parthongit89/NovaGen-Survey" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-slate-300 text-[#072A38] hover:bg-slate-50 transition-colors">
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white text-[#072A38] font-semibold text-sm hover:bg-slate-100 transition-colors">
             <span>GitHub Repository</span>
             <span>↗</span>
           </a>
           <a href="https://xgboost.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-slate-300 text-[#072A38] hover:bg-slate-50 transition-colors">
-            <span>XGBoost Documentation</span>
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors">
+            <span>XGBoost Docs</span>
             <span>↗</span>
           </a>
         </div>
+      </div>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="/" class="px-4 py-2.5 rounded-lg border border-slate-300 text-xs font-semibold text-[#072A38] hover:bg-slate-50">← Back to Home</a>
-          <a href="/survey" class="px-5 py-2.5 rounded-lg bg-[#005A7A] hover:bg-[#004761] text-white text-xs font-semibold transition-colors">Take Health Survey →</a>
+      <div class="lg:col-span-7 divide-y divide-white/15 border-y border-white/15">
+        <div class="py-6 grid sm:grid-cols-12 gap-3">
+          <h3 class="sm:col-span-4 font-display font-bold text-white text-base">Project Purpose</h3>
+          <p class="sm:col-span-8 text-slate-200 text-sm leading-relaxed">
+            Built to help researchers study how daily habits, vitals, and medical history influence health risk and clinical trial eligibility. It is for research screening only and does not provide medical diagnoses.
+          </p>
+        </div>
+
+        <div class="py-6 grid sm:grid-cols-12 gap-3">
+          <h3 class="sm:col-span-4 font-display font-bold text-white text-base">Training &amp; Sample Data</h3>
+          <p class="sm:col-span-8 text-slate-200 text-sm leading-relaxed">
+            Trained on 9,549 cleaned, anonymized records across 22 indicators and verified on 1,910 test samples. Optional fields left blank use cohort baselines so participants are never forced to guess.
+          </p>
+        </div>
+
+        <div class="py-6 grid sm:grid-cols-12 gap-3">
+          <h3 class="sm:col-span-4 font-display font-bold text-white text-base">Not Selling Data</h3>
+          <p class="sm:col-span-8 text-slate-200 text-sm leading-relaxed">
+            We do not ask for names, emails, or phone numbers. Survey responses are strictly used for health research and are never sold, rented, or shared with third-party advertisers.
+          </p>
+        </div>
+
+        <div class="py-6 grid sm:grid-cols-12 gap-3">
+          <h3 class="sm:col-span-4 font-display font-bold text-white text-base">Encrypted Data &amp; CI</h3>
+          <p class="sm:col-span-8 text-slate-200 text-sm leading-relaxed">
+            All web traffic is encrypted via HTTPS/TLS and database storage in NeonDB PostgreSQL enforces SSL (<code class="bg-white/15 px-1.5 py-0.5 rounded text-xs">sslmode=require</code>). Every push is verified by GitHub Actions CI.
+          </p>
         </div>
       </div>
-    </section>
-
-  </main>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200/80 bg-white py-4">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>NovaGen Survey Hub</span>
-      <span>Research only · Not medical advice</span>
+  <footer class="bg-[#072A38] text-slate-300 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <div class="text-white font-display font-bold text-lg">NovaGen Survey Hub</div>
+          <p class="text-sm text-slate-400 mt-1">Share your experiences. Help inform healthcare research.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 text-sm">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <a href="/survey" class="hover:text-white transition-colors">Take Survey</a>
+          <a href="https://github.com/parthongit89/NovaGen-Survey" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub ↗</a>
+          <a href="https://xgboost.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">XGBoost Docs ↗</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <span>Healthcare surveys &amp; community research · NovaGen Research Labs</span>
+        <a href="#" class="hover:text-white transition-colors">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
